@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VRP Routes - Optimized</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <style>
+        body { margin: 0; padding: 0; }
+        #map { position: absolute; top: 0; bottom: 0; width: 100%; }
+        .info {
+            padding: 10px;
+            background: white;
+            border-radius: 5px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.2);
+        }
+        .legend {
+            line-height: 24px;
+            color: #555;
+        }
+        .legend i {
+            width: 18px;
+            height: 18px;
+            float: left;
+            margin-right: 8px;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body>
+    <div id="map"></div>
+    <script>
+        // Initialize map
+        var map = L.map('map').setView([10.030874, 105.768299], 13);
+        
+        // Add tile layer
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap contributors',
+            maxZoom: 19
+        }).addTo(map);
+        
+        // Add markers
+        
+            L.marker([10.030874, 105.768299], {
+                icon: L.icon({
+                    iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-red.png',
+                    shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.7/images/marker-shadow.png',
+                    iconSize: [25, 41],
+                    iconAnchor: [12, 41],
+                    popupAnchor: [1, -34],
+                    shadowSize: [41, 41]
+                })
+            }).addTo(map)
+                .bindPopup('<b>DEPOT - DHCT</b><br>Starting point');
+        
+                    L.marker([10.031583, 105.764621]).addTo(map)
+                        .bindPopup('<b>Bui Van Tet</b><br>' +
+                                   'Order: DH019<br>' +
+                                   'Demand: 1<br>' +
+                                   'Driver: Le Van Cuong<br>' +
+                                   'Arrival: 0 min');
+                
+                    L.marker([10.032989, 105.761616]).addTo(map)
+                        .bindPopup('<b>Do Thi Quynh</b><br>' +
+                                   'Order: DH018<br>' +
+                                   'Demand: 2<br>' +
+                                   'Driver: Le Van Cuong<br>' +
+                                   'Arrival: 20 min');
+                
+                    L.marker([10.047373, 105.757982]).addTo(map)
+                        .bindPopup('<b>Bui Van Tet</b><br>' +
+                                   'Order: DH016<br>' +
+                                   'Demand: 6<br>' +
+                                   'Driver: Le Van Cuong<br>' +
+                                   'Arrival: 43 min');
+                
+                    L.marker([10.038287, 105.768306]).addTo(map)
+                        .bindPopup('<b>Do Thi Quynh</b><br>' +
+                                   'Order: DH017<br>' +
+                                   'Demand: 6<br>' +
+                                   'Driver: Le Van Cuong<br>' +
+                                   'Arrival: 66 min');
+                
+                    L.marker([10.027341, 105.766941]).addTo(map)
+                        .bindPopup('<b>Do Thi Quynh</b><br>' +
+                                   'Order: DH012<br>' +
+                                   'Demand: 2<br>' +
+                                   'Driver: Lương Văn Y<br>' +
+                                   'Arrival: 0 min');
+                
+                    L.marker([10.02711333, 105.76693654]).addTo(map)
+                        .bindPopup('<b>Nguyen Van Anh</b><br>' +
+                                   'Order: DH001<br>' +
+                                   'Demand: 22<br>' +
+                                   'Driver: Lương Văn Y<br>' +
+                                   'Arrival: 20 min');
+                
+                    L.marker([10.02614187, 105.76516628]).addTo(map)
+                        .bindPopup('<b>Tran Thi Bich</b><br>' +
+                                   'Order: DH002<br>' +
+                                   'Demand: 28<br>' +
+                                   'Driver: Lương Văn Y<br>' +
+                                   'Arrival: 40 min');
+                
+                    L.marker([10.02132137, 105.76403255]).addTo(map)
+                        .bindPopup('<b>Do Thi Quynh</b><br>' +
+                                   'Order: DH011<br>' +
+                                   'Demand: 4<br>' +
+                                   'Driver: Lương Văn Y<br>' +
+                                   'Arrival: 61 min');
+                
+                    L.marker([10.024552, 105.773119]).addTo(map)
+                        .bindPopup('<b>Do Thi Quynh</b><br>' +
+                                   'Order: DH015<br>' +
+                                   'Demand: 3<br>' +
+                                   'Driver: Lương Văn Y<br>' +
+                                   'Arrival: 83 min');
+                
+                    L.marker([10.025253, 105.776937]).addTo(map)
+                        .bindPopup('<b>Bui Van Tet</b><br>' +
+                                   'Order: DH021<br>' +
+                                   'Demand: 5<br>' +
+                                   'Driver: Lương Văn Y<br>' +
+                                   'Arrival: 103 min');
+                
+                    L.marker([10.019976, 105.779249]).addTo(map)
+                        .bindPopup('<b>Bui Van Tet</b><br>' +
+                                   'Order: DH020<br>' +
+                                   'Demand: 8<br>' +
+                                   'Driver: Lương Văn Y<br>' +
+                                   'Arrival: 124 min');
+                
+                    L.marker([10.023285, 105.783839]).addTo(map)
+                        .bindPopup('<b>Do Thi Quynh</b><br>' +
+                                   'Order: DH013<br>' +
+                                   'Demand: 60<br>' +
+                                   'Driver: Lương Văn Y<br>' +
+                                   'Arrival: 145 min');
+                
+                    L.marker([10.03907, 105.778667]).addTo(map)
+                        .bindPopup('<b>Bui Van Tet</b><br>' +
+                                   'Order: DH014<br>' +
+                                   'Demand: 35<br>' +
+                                   'Driver: Lương Văn Y<br>' +
+                                   'Arrival: 168 min');
+                
+        
+        // Add routes
+        
+                L.polyline([[10.030874, 105.768299], [10.031583, 105.764621], [10.032989, 105.761616], [10.047373, 105.757982], [10.038287, 105.768306], [10.030874, 105.768299]], {
+                    color: '#FF0000',
+                    weight: 3,
+                    opacity: 0.7
+                }).addTo(map)
+                    .bindPopup('<b>Route 1</b><br>' +
+                               'Driver: Le Van Cuong<br>' +
+                               'Vehicle: 92A-12347<br>' +
+                               'Distance: 4.76 km<br>' +
+                               'Orders: 4<br>' +
+                               'Load: 15');
+            
+                L.polyline([[10.030874, 105.768299], [10.027341, 105.766941], [10.02711333, 105.76693654], [10.02614187, 105.76516628], [10.02132137, 105.76403255], [10.024552, 105.773119], [10.025253, 105.776937], [10.019976, 105.779249], [10.023285, 105.783839], [10.03907, 105.778667], [10.030874, 105.768299]], {
+                    color: '#00FF00',
+                    weight: 3,
+                    opacity: 0.7
+                }).addTo(map)
+                    .bindPopup('<b>Route 2</b><br>' +
+                               'Driver: Lương Văn Y<br>' +
+                               'Vehicle: 59A-325<br>' +
+                               'Distance: 7.26 km<br>' +
+                               'Orders: 9<br>' +
+                               'Load: 167');
+            
+        
+        // Add legend
+        var legend = L.control({position: 'bottomright'});
+        legend.onAdd = function(map) {
+            var div = L.DomUtil.create('div', 'info legend');
+            div.innerHTML = '<h4>VRP Solution</h4>' +
+                           '<b>Total Distance:</b> 12.02 km<br>' +
+                           '<b>Total Orders:</b> 13<br>' +
+                           '<b>Vehicles Used:</b> 2<br>' +
+                           '<b>Total Load:</b> 182';
+            return div;
+        };
+        legend.addTo(map);
+    </script>
+</body>
+</html>
+        

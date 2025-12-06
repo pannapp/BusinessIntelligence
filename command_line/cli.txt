@@ -11,7 +11,7 @@ Ví dụ thường dùng:
   python visualize_vrptw.py ../dataset/C1/C101.csv              # Hiển thị biểu đồ
   python visualize_vrptw.py ../dataset/C1/C101.csv --save       # Lưu file ảnh
   python visualize_vrptw.py ../dataset/C1/C101.csv --stats-only # Chỉ in thống kê
-
+ 
 Tùy chọn nâng cao:
   --plot-type locations    # Chỉ tạo biểu đồ vị trí khách hàng
   --plot-type time_windows # Chỉ tạo Gantt chart thời gian
